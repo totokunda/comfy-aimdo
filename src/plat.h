@@ -91,6 +91,11 @@ void *aimdo_find_loaded_module(const char *const *libraries, size_t library_coun
 #define cuMemRelease                g_cuda.p_cuMemRelease
 #define cuMemcpyHtoDAsync           g_cuda.p_cuMemcpyHtoDAsync
 #define cuDeviceGetLuid             g_cuda.p_cuDeviceGetLuid
+#define cuEventCreate               g_cuda.p_cuEventCreate
+#define cuEventRecord               g_cuda.p_cuEventRecord
+#define cuEventQuery                g_cuda.p_cuEventQuery
+#define cuEventSynchronize          g_cuda.p_cuEventSynchronize
+#define cuEventDestroy              g_cuda.p_cuEventDestroy
 
 #define MAX(a, b) (((a) > (b)) ? (a) : (b))
 #define MIN(a, b) (((a) < (b)) ? (a) : (b))

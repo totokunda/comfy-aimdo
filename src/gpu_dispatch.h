@@ -45,6 +45,11 @@ typedef CUresult (CUDAAPI *PFN_cuMemcpyHtoDAsync)(CUdeviceptr dst, const void *s
                                                   size_t bytes, CUstream hStream);
 typedef CUresult (CUDAAPI *PFN_cuDeviceGetLuid)(char *luid, unsigned int *deviceNodeMask,
                                                 CUdevice dev);
+typedef CUresult (CUDAAPI *PFN_cuEventCreate)(CUevent *phEvent, unsigned int Flags);
+typedef CUresult (CUDAAPI *PFN_cuEventRecord)(CUevent hEvent, CUstream hStream);
+typedef CUresult (CUDAAPI *PFN_cuEventQuery)(CUevent hEvent);
+typedef CUresult (CUDAAPI *PFN_cuEventSynchronize)(CUevent hEvent);
+typedef CUresult (CUDAAPI *PFN_cuEventDestroy)(CUevent hEvent);
 
 typedef struct AimdoCudaDispatch {
     PFN_cuInit p_cuInit;
@@ -76,6 +81,11 @@ typedef struct AimdoCudaDispatch {
     PFN_cuMemRelease p_cuMemRelease;
     PFN_cuMemcpyHtoDAsync p_cuMemcpyHtoDAsync;
     PFN_cuDeviceGetLuid p_cuDeviceGetLuid;
+    PFN_cuEventCreate p_cuEventCreate;
+    PFN_cuEventRecord p_cuEventRecord;
+    PFN_cuEventQuery p_cuEventQuery;
+    PFN_cuEventSynchronize p_cuEventSynchronize;
+    PFN_cuEventDestroy p_cuEventDestroy;
 } AimdoCudaDispatch;
 
 extern AimdoCudaDispatch g_cuda;

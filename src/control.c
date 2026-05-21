@@ -179,8 +179,11 @@ uint64_t get_total_vram_usage(void *devctx) {
     return total_vram_usage;
 }
 
+extern void pending_destroy_drain_all(void);
+
 SHARED_EXPORT
 void cleanup(void) {
+    pending_destroy_drain_all();
     for (size_t i = 0; i < g_all_devctx_count; i++) {
         set_devctx(&g_all_devctxs[i]);
         aimdo_wddm_cleanup();

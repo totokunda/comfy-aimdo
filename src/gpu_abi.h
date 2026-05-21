@@ -25,6 +25,12 @@ typedef int CUresult;
 typedef struct CUctx_st *CUcontext;
 typedef struct CUstream_st *CUstream;
 typedef unsigned long long CUmemGenericAllocationHandle;
+typedef struct CUevent_st *CUevent;
+
+typedef enum CUevent_flags_enum {
+    CU_EVENT_DEFAULT = 0x0,
+    CU_EVENT_DISABLE_TIMING = 0x2,
+} CUevent_flags;
 
 typedef enum CUdevice_attribute_enum {
     CU_DEVICE_ATTRIBUTE_INTEGRATED = 18,
@@ -33,6 +39,7 @@ typedef enum CUdevice_attribute_enum {
 typedef enum cudaError_enum {
     CUDA_SUCCESS = 0,
     CUDA_ERROR_OUT_OF_MEMORY = 2,
+    CUDA_ERROR_NOT_READY = 600,
 } cudaError_enum;
 
 typedef enum CUmemAllocationHandleType_enum {

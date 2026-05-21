@@ -5,12 +5,19 @@ import logging
 
 from . import control
 
-def get_tensor_from_raw_ptr(ptr, size, device):
+def get_tensor_from_raw_ptr(ptr, size, device, stream=1):
+    # `stream` declares which CUDA stream the VBAR memory is already ordered on
+    # (CUDA Array Interface v3). Without it, the consumer (torch.as_tensor)
+    # conservatively does a full device synchronize on every import — and this
+    # path runs thousands of times per denoise step. `1` = legacy default
+    # stream, which is the stream torch runs the transformer forward on, so the
+    # import becomes a no-op sync instead of a pipeline drain.
     container = {
         "shape": (size,),
         "typestr": "|u1",
         "data": (ptr, False), #writable
         "version": 3,
+        "stream": stream,
     }
 
     class Holder:
